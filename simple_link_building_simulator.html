@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاكي بناء الروابط المبسط - SEO Link Builder Lite</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0f172a;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+        /* Pulse link animation */
+        @keyframes pulse-line {
+            0%, 100% { stroke-opacity: 0.3; stroke-width: 2; }
+            50% { stroke-opacity: 1; stroke-width: 4; }
+        }
+        .link-line {
+            animation: pulse-line 2s infinite ease-in-out;
+        }
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(70px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(70px) rotate(-360deg); }
+        }
+        .orbit-node {
+            animation: orbit 15s infinite linear;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col antialiased bg-slate-950">
+
+    
+    <!-- Top Mini Header -->
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur-md px-4 py-3">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-emerald-500 text-slate-950 p-2 rounded-lg font-bold">
+                    <i class="fa-solid fa-link text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-black tracking-tight text-white">بناء الروابط المبسط <span class="text-xs font-normal text-emerald-400">سيو لايت</span></h1>
+                    <p class="text-[10px] text-slate-400">تعلم المبادئ الأساسية لبناء الروابط الخارجية بأسلوب تفاعلي سريع</p>
+                </div>
+            </div>
+            <div>
+                <button onclick="resetGame()" class="text-slate-400 hover:text-white text-xs bg-slate-900 border border-slate-800 px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-rotate-left"></i> تصفير
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto p-4 grid grid-cols-1 md:grid-cols-12 gap-5">
+        
+
+        <!-- Left Column: Simple Dashboard & Stats (4 Cols) -->
+        <section class="md:col-span-4 space-y-4">
+            
+            <!-- Target Card -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-2xl"></div>
+                
+                <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">موقعك الإلكتروني الجديد</h3>
+                <h2 id="site-title" class="font-extrabold text-base text-white flex items-center gap-1.5 mb-3">
+                    🚀 موقع ألعابي السريعة
+                </h2>
+
+                <!-- Target Progress toward DA 50 -->
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/80 space-y-2">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-slate-400 flex items-center gap-1"><i class="fa-solid fa-shield-halved text-emerald-400"></i> قوة النطاق (DA):</span>
+                        <span class="font-bold text-emerald-400"><span id="lbl-da">10</span>/50</span>
+                    </div>
+                    <div class="w-full bg-slate-900 h-2.5 rounded-full overflow-hidden border border-slate-800">
+                        <div id="bar-da" class="bg-gradient-to-r from-emerald-600 to-teal-400 h-full transition-all duration-500" style="width: 20%"></div>
+                    </div>
+                    <p class="text-[9px] text-center text-slate-500">هدف اللعبة: الوصول إلى سلطة نطاق 50 دون التعرض لعقوبة جوجل!</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 gap-2 mt-3">
+                    <div class="bg-slate-950/50 p-2.5 rounded-xl border border-slate-800 text-center">
+                        <span class="text-[10px] text-slate-400 block"><i class="fa-solid fa-coins text-amber-500"></i> الميزانية</span>
+                        <span id="lbl-budget" class="text-sm font-black text-white">$1,000</span>
+                    </div>
+                    <div class="bg-slate-950/50 p-2.5 rounded-xl border border-slate-800 text-center">
+                        <span class="text-[10px] text-slate-400 block"><i class="fa-solid fa-triangle-exclamation text-rose-400"></i> مؤشر سبام</span>
+                        <span id="lbl-spam" class="text-sm font-black text-emerald-400">0%</span>
+                    </div>
+                </div>
+
+                <!-- Game Status Weeks -->
+                <div class="mt-3 pt-3 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400">
+                    <span>الزمن الحالي:</span>
+                    <span id="lbl-week" class="font-bold text-white bg-slate-800 px-2 py-0.5 rounded">الأسبوع 1</span>
+                </div>
+            </div>
+
+
+            <!-- Actions Panel -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-2.5">
+                <h3 class="text-xs font-bold text-slate-300 flex items-center gap-1"><i class="fa-solid fa-hand-pointer text-emerald-400"></i> اختر إجراء لتبني به رابطاً:</h3>
+                
+                <!-- Action 1: White Hat (Free but needs focus) -->
+                <button onclick="executeAction('outreach')" class="w-full bg-slate-950 hover:bg-slate-800/60 border border-slate-800 p-3 rounded-xl text-right transition-all flex items-center justify-between group">
+                    <div class="flex-1 pl-2">
+                        <p class="text-xs font-bold text-slate-200 group-hover:text-emerald-400 transition-colors">📧 مراسلة المدونات (Outreach)</p>
+                        <p class="text-[9px] text-slate-500 mt-0.5">آمن وصحي. فرصة نجاح تعتمد على الصدفة والمحتوى.</p>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[9px] text-amber-500 font-bold bg-amber-500/10 px-1.5 py-0.5 rounded block mb-1">-$100</span>
+                        <span class="text-[9px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded block">سيو نظيف</span>
+                    </div>
+                </button>
+
+                <!-- Action 2: Infographic (High organic chance) -->
+                <button onclick="executeAction('infographic')" class="w-full bg-slate-950 hover:bg-slate-800/60 border border-slate-800 p-3 rounded-xl text-right transition-all flex items-center justify-between group">
+                    <div class="flex-1 pl-2">
+                        <p class="text-xs font-bold text-slate-200 group-hover:text-emerald-400 transition-colors">📊 تصميم إنفوجرافيك مذهل</p>
+                        <p class="text-[9px] text-slate-500 mt-0.5">يجذب روابط تلقائية عالية الجودة ومضمونة.</p>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[9px] text-amber-500 font-bold bg-amber-500/10 px-1.5 py-0.5 rounded block mb-1">-$250</span>
+                        <span class="text-[9px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded block">سيو نظيف</span>
+                    </div>
+                </button>
+
+                <!-- Action 3: Guest Post (Middle DA) -->
+                <button onclick="executeAction('guest')" class="w-full bg-slate-950 hover:bg-slate-800/60 border border-slate-800 p-3 rounded-xl text-right transition-all flex items-center justify-between group">
+                    <div class="flex-1 pl-2">
+                        <p class="text-xs font-bold text-slate-200 group-hover:text-emerald-400 transition-colors">✍️ كتابة تدوينة ضيف (Guest Post)</p>
+                        <p class="text-[9px] text-slate-500 mt-0.5">تبادل محتوى مقابل رابط دائم في موقع متوسط القوة.</p>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[9px] text-amber-500 font-bold bg-amber-500/10 px-1.5 py-0.5 rounded block mb-1">-$200</span>
+                        <span class="text-[9px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded block">سيو نظيف</span>
+                    </div>
+                </button>
+
+                <!-- Action 4: Black Hat PBN (Fast but risky) -->
+                <button onclick="executeAction('pbn')" class="w-full bg-slate-950 hover:bg-rose-950/20 border border-rose-950/50 p-3 rounded-xl text-right transition-all flex items-center justify-between group">
+                    <div class="flex-1 pl-2">
+                        <p class="text-xs font-bold text-rose-300 group-hover:text-rose-400 transition-colors">💀 شراء روابط من شبكة PBN مجهولة</p>
+                        <p class="text-[9px] text-slate-500 mt-0.5">سرعة هائلة بالنمو لكن مخاطرة شديدة بعقوبة جوجل!</p>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[9px] text-amber-500 font-bold bg-amber-500/10 px-1.5 py-0.5 rounded block mb-1">-$150</span>
+                        <span class="text-[9px] text-rose-400 bg-rose-500/10 px-1.5 py-0.5 rounded block">قبعة سوداء</span>
+                    </div>
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- Right Column: Visual Link Graph & Live Logs (8 Cols) -->
+        <section class="md:col-span-8 flex flex-col gap-4">
+            
+            <!-- Link Network Visualizer -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col items-center justify-center relative min-h-[320px]">
+                <div class="absolute top-4 right-4 bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-lg text-[10px] text-slate-400">
+                    🔴 تمثيل شبكة الروابط الخارجية (Backlinks Network)
+                </div>
+
+                <!-- SVG Interactive Network Diagram -->
+                <svg id="network-svg" class="w-full h-[280px]" viewBox="0 0 400 280">
+                    <!-- Lines (Link connections) -->
+                    <g id="svg-connections"></g>
+
+                    <!-- Central Core Node (My Website) -->
+                    <circle cx="200" cy="140" r="24" fill="#10b981" class="shadow-lg" />
+                    <text x="200" y="144" fill="#022c22" font-size="10" font-weight="950" text-anchor="middle">موقعي</text>
+                    <circle cx="200" cy="140" r="28" stroke="#10b981" stroke-width="2" stroke-dasharray="4" fill="none" class="animate-spin" style="animation-duration: 10s;" />
+
+                    <!-- Floating nodes container -->
+                    <g id="svg-nodes"></g>
+                </svg>
+
+                <!-- Feedback HUD Overlay inside Graph -->
+                <div id="game-feedback" class="absolute bottom-4 left-4 right-4 bg-slate-950/90 border border-emerald-800/30 p-2.5 rounded-xl text-center text-xs text-emerald-400 flex items-center justify-center gap-1.5 transition-all opacity-0 pointer-events-none transform translate-y-2">
+                    <span id="feedback-icon">🎉</span>
+                    <span id="feedback-text">نجح الإجراء! تم ربط دومين قوي بموقعك الإلكتروني.</span>
+                </div>
+            </div>
+
+
+            <!-- Bottom Control panel: Next Week Progress & Explanations -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div class="text-right sm:max-w-[70%]">
+                    <span class="text-[9px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">عجلة التقدم الأسبوعي</span>
+                    <h3 class="font-bold text-white text-xs mt-1">التقدم للأسبوع التالي</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">التنقل يولد لك دخلاً طفيفاً وميزانية جديدة، ولكنه يحفز جوجل على تفتيش الروابط للتأكد من نزاهة ملف السيو الخاص بك.</p>
+                </div>
+                <button onclick="advanceWeek()" class="w-full sm:w-auto bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-slate-950 font-black px-5 py-2.5 rounded-xl text-xs transition-all shadow-lg shadow-emerald-500/10 flex items-center justify-center gap-1.5">
+                    الذهاب للأسبوع التالي <i class="fa-solid fa-calendar-plus text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Live Logs Console -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex-grow flex flex-col">
+                <h3 class="text-xs font-bold text-white mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-newspaper text-emerald-400"></i> سجل محاكي محركات البحث والقرارات:
+                </h3>
+                <div id="log-box" class="bg-slate-950 p-3 rounded-xl border border-slate-800/80 h-32 overflow-y-auto font-mono text-[10px] space-y-1.5 leading-relaxed">
+                    <!-- Logs will populate here -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 bg-slate-950 py-3 text-center text-[10px] text-slate-600">
+        محاكاة مبسطة وممتعة لتعزيز الفهم السريع لمفاهيم السيو وبناء الروابط الآمنة والسامة.
+    </footer>
+
+
+    <script>
+        // Core game parameters
+        let state = {
+            da: 10,
+            budget: 1000,
+            spam: 0,
+            week: 1,
+            // Pre-populated starting nodes
+            backlinks: [
+                { id: 1, name: "موقع تقني صغير", da: 12, angle: 45, color: "#3b82f6", distance: 75, type: "outreach" },
+                { id: 2, name: "مدونة برمجة عامة", da: 18, angle: 135, color: "#10b981", distance: 90, type: "outreach" },
+                { id: 3, name: "منتدى الويب", da: 8, angle: 220, color: "#f59e0b", distance: 105, type: "guest" }
+            ]
+        };
+
+        const targetDA = 50;
+
+        // Custom Logging system
+        function writeLog(text, type = 'info') {
+            const container = document.getElementById('log-box');
+            let icon = '💡';
+            let colorClass = 'text-slate-400';
+
+            if (type === 'success') { icon = '🎉'; colorClass = 'text-emerald-400'; }
+            if (type === 'danger') { icon = '🚨'; colorClass = 'text-rose-400'; }
+            if (type === 'warning') { icon = '⚠️'; colorClass = 'text-amber-400'; }
+
+            const item = document.createElement('div');
+            item.className = `${colorClass} border-b border-slate-900/60 pb-1 flex items-start gap-1`;
+            item.innerHTML = `<span>${icon}</span><span class="flex-1">${text}</span>`;
+            
+            container.prepend(item);
+        }
+
+        // Show Flash Feedback HUD
+        function flashFeedback(icon, msg, type = 'success') {
+            const feed = document.getElementById('game-feedback');
+            document.getElementById('feedback-icon').innerText = icon;
+            document.getElementById('feedback-text').innerText = msg;
+
+            if (type === 'danger') {
+                feed.className = "absolute bottom-4 left-4 right-4 bg-slate-950/90 border border-rose-800/30 p-2.5 rounded-xl text-center text-xs text-rose-400 flex items-center justify-center gap-1.5 transition-all opacity-100 transform translate-y-0";
+            } else {
+                feed.className = "absolute bottom-4 left-4 right-4 bg-slate-950/90 border border-emerald-800/30 p-2.5 rounded-xl text-center text-xs text-emerald-400 flex items-center justify-center gap-1.5 transition-all opacity-100 transform translate-y-0";
+            }
+
+            setTimeout(() => {
+                feed.className = "absolute bottom-4 left-4 right-4 bg-slate-950/90 border border-emerald-800/30 p-2.5 rounded-xl text-center text-xs text-emerald-400 flex items-center justify-center gap-1.5 transition-all opacity-0 pointer-events-none transform translate-y-2";
+            }, 3500);
+        }
+
+
+        // Redraw SVG connections dynamically
+        function drawLinkGraph() {
+            const connG = document.getElementById('svg-connections');
+            const nodeG = document.getElementById('svg-nodes');
+            
+            connG.innerHTML = '';
+            nodeG.innerHTML = '';
+
+            state.backlinks.forEach(node => {
+                // Convert Polar Coordinates to Cartesian Coordinates relative to core center (200, 140)
+                const rad = (node.angle * Math.PI) / 180;
+                const x = 200 + Math.cos(rad) * node.distance;
+                const y = 140 + Math.sin(rad) * node.distance;
+
+                // Create connector path line
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute("x1", "200");
+                line.setAttribute("y1", "140");
+                line.setAttribute("x2", x.toString());
+                line.setAttribute("y2", y.toString());
+                line.setAttribute("stroke", node.color);
+                line.setAttribute("stroke-width", (node.da / 8).toString());
+                line.setAttribute("class", "link-line");
+                connG.appendChild(line);
+
+                // Create Outer Node Circle
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute("cx", x.toString());
+                circle.setAttribute("cy", y.toString());
+                circle.setAttribute("r", (node.da / 2.5 + 4).toString());
+                circle.setAttribute("fill", node.color);
+                nodeG.appendChild(circle);
+
+                // Text labels
+                const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                text.setAttribute("x", x.toString());
+                text.setAttribute("y", (y - (node.da / 2.5 + 8)).toString());
+                text.setAttribute("fill", "#94a3b8");
+                text.setAttribute("font-size", "7");
+                text.setAttribute("text-anchor", "middle");
+                text.textContent = `${node.name} (DA:${node.da})`;
+                nodeG.appendChild(text);
+            });
+        }
+
+        function updateUI() {
+            document.getElementById('lbl-da').innerText = state.da;
+            document.getElementById('lbl-budget').innerText = `$${state.budget}`;
+            document.getElementById('lbl-spam').innerText = `${state.spam}%`;
+            document.getElementById('lbl-week').innerText = `الأسبوع ${state.week}`;
+
+            // DA progress bar style
+            const daPercentage = Math.min(100, (state.da / targetDA) * 100);
+            document.getElementById('bar-da').style.width = `${daPercentage}%`;
+
+            // Style spam warning level
+            const spamLbl = document.getElementById('lbl-spam');
+            if (state.spam >= 30) {
+                spamLbl.className = "text-sm font-black text-rose-500 animate-pulse";
+            } else if (state.spam >= 15) {
+                spamLbl.className = "text-sm font-black text-amber-500";
+            } else {
+                spamLbl.className = "text-sm font-black text-emerald-400";
+            }
+
+            drawLinkGraph();
+            checkGameConditions();
+        }
+
+
+        function executeAction(type) {
+            let cost = 0;
+            let successChance = 0;
+            let expectedDa = 0;
+            let spamRisk = 0;
+            let actionName = "";
+            let color = "#3b82f6";
+
+            if (type === 'outreach') {
+                cost = 100;
+                successChance = 50;
+                expectedDa = Math.floor(Math.random() * 6) + 12; // DA 12-17
+                spamRisk = 0;
+                actionName = "مراسلة بريد إلكتروني";
+                color = "#3b82f6";
+            } else if (type === 'infographic') {
+                cost = 250;
+                successChance = 80;
+                expectedDa = Math.floor(Math.random() * 11) + 20; // DA 20-30
+                spamRisk = 0;
+                actionName = "تصميم إنفوجرافيك";
+                color = "#10b981";
+            } else if (type === 'guest') {
+                cost = 200;
+                successChance = 70;
+                expectedDa = Math.floor(Math.random() * 9) + 15; // DA 15-23
+                spamRisk = 2;
+                actionName = "تدوينة ضيف";
+                color = "#f59e0b";
+            } else if (type === 'pbn') {
+                cost = 150;
+                successChance = 95; // PBN always works to get the link
+                expectedDa = Math.floor(Math.random() * 8) + 8; // DA 8-15
+                spamRisk = 20; // Very dangerous spam score addition
+                actionName = "شبكات PBN مدفوعة";
+                color = "#ef4444";
+            }
+
+            if (state.budget < cost) {
+                flashFeedback("❌", "الميزانية الحالية لا تغطي تكلفة هذا الإجراء!", "danger");
+                writeLog(`الميزانية غير كافية للقيام بـ ${actionName}. تحتاج إلى $${cost}`, "warning");
+                return;
+            }
+
+            // Deduct cost
+            state.budget -= cost;
+
+            // Roll the dice
+            const roll = Math.random() * 100;
+            if (roll <= successChance) {
+                // Success
+                const randomAngle = Math.floor(Math.random() * 360);
+                const randomDist = Math.floor(Math.random() * 40) + 70; // 70-110
+                
+                // Construct fake domain name based on niche
+                const endings = [".net", ".com", ".org", ".info"];
+                const names = ["gameportal", "playtips", "funweb", "gamerspad", "webarcade"];
+                const randomName = names[Math.floor(Math.random() * names.length)] + Math.floor(Math.random() * 99) + endings[Math.floor(Math.random() * endings.length)];
+
+                const newNode = {
+                    id: Date.now(),
+                    name: randomName,
+                    da: expectedDa,
+                    angle: randomAngle,
+                    color: color,
+                    distance: randomDist,
+                    type: type
+                };
+
+                state.backlinks.push(newNode);
+                state.spam += spamRisk;
+
+                // Domain Authority boost formula (simple)
+                const addedDa = Math.max(1, Math.floor(expectedDa / 6));
+                state.da = Math.min(100, state.da + addedDa);
+
+                flashFeedback("🎉", `تمت عملية الربط بنجاح مع ${randomName}! (+${addedDa} DA)`, "success");
+                writeLog(`رابط جديد ناجح: تم كسب رابط من موقع "${randomName}" بقوة DA: ${expectedDa} وتأثير +${addedDa} DA.`, "success");
+            } else {
+                // Failed outreach
+                flashFeedback("😔", "صاحب الموقع المستهدف لم يستجب لرسالتك أو رفض المحتوى.", "danger");
+                writeLog(`فشل الإجراء: تم رفض طلب الحصول على رابط لعدم اهتمام الناشر بالبريد المرسل.`, "warning");
+            }
+
+            updateUI();
+        }
+
+        function advanceWeek() {
+            state.week++;
+
+            // Weekly allowance income from existing links & core site traffic
+            const weeklyIncome = 150 + (state.da * 4);
+            state.budget += weeklyIncome;
+
+            writeLog(`📅 تقدمنا للأسبوع ${state.week}! حصلت على أرباح ميزانية جديدة بقيمة $${weeklyIncome}.`, "info");
+
+            // Google Algorithm Quality Check
+            if (state.spam > 0 && Math.random() < 0.35) { // 35% chance Google checks files
+                triggerGoogleInspection();
+            }
+
+            updateUI();
+        }
+
+        function triggerGoogleInspection() {
+            writeLog("🔍 تقوم خوارزمية Google Penguin بمسح الروابط الموجهة لموقعك حالياً...", "info");
+
+            if (state.spam >= 30) {
+                // Harsh Penalty
+                const lostDa = Math.floor(state.da * 0.4) + 4;
+                state.da = Math.max(5, state.da - lostDa);
+                state.spam = Math.max(0, state.spam - 15); // Clear some spam because they discovered and neutralized PBNs
+
+                flashFeedback("🚨", `عقوبة قاسية من جوجل! تراجع ترتيبك بمعدل -${lostDa} DA`, "danger");
+                writeLog(`🚨 تم معاقبة الموقع من جوجل لاكتشاف روابط اصطناعية مشبوهة ورخيصة! تراجعت القوة بـ -${lostDa} DA!`, "danger");
+            } else if (state.spam >= 15) {
+                // Minor Warning
+                const lostDa = Math.floor(state.da * 0.15);
+                state.da = Math.max(8, state.da - lostDa);
+                
+                flashFeedback("⚠️", `تحذير من جوجل! خسرت ${lostDa} DA كغرامة سيو مؤقتة.`, "danger");
+                writeLog(`⚠️ لاحظت خوارزميات البحث تزايد الروابط منخفضة الجودة. فقدت -${lostDa} من قوة السيو الداخلي.`, "warning");
+            } else {
+                // Neutral clear check
+                writeLog("✅ اجتاز موقعك فحص جوجل للروابط بنجاح وبدون أي مخالفات أو عقوبات.", "success");
+            }
+        }
+
+        function checkGameConditions() {
+            if (state.da >= targetDA) {
+                writeLog(`🏆 تهانينا الحارة! لقد حققت الهدف الرئيسي ووصلت إلى قوة DA ${state.da} الكافية لتصدر الكلمات الصعبة. لقد فزت بلقب خبير السيو الأول!`, "success");
+                
+                // Block actions temporarily until reset
+                const actions = document.querySelectorAll('button[onclick^="executeAction"]');
+                actions.forEach(act => act.disabled = true);
+            }
+        }
+
+        function resetGame() {
+            state = {
+                da: 10,
+                budget: 1000,
+                spam: 0,
+                week: 1,
+                backlinks: [
+                    { id: 1, name: "موقع تقني صغير", da: 12, angle: 45, color: "#3b82f6", distance: 75, type: "outreach" },
+                    { id: 2, name: "مدونة برمجة عامة", da: 18, angle: 135, color: "#10b981", distance: 90, type: "outreach" },
+                    { id: 3, name: "منتدى الويب", da: 8, angle: 220, color: "#f59e0b", distance: 105, type: "guest" }
+                ]
+            };
+
+            // Re-enable actions
+            const actions = document.querySelectorAll('button[onclick^="executeAction"]');
+            actions.forEach(act => act.disabled = false);
+
+            const container = document.getElementById('log-box');
+            container.innerHTML = '';
+            
+            writeLog("💻 تم تصفير المحاكاة بنجاح والبدء بموقع جديد خالٍ من الروابط الضارة!");
+            updateUI();
+        }
+
+        // Initialize App on Load
+        window.onload = function() {
+            writeLog("🚀 مرحباً بك في النسخة المبسطة والمرحة لتعلم مهارات الـ Link Building!");
+            writeLog("🎯 هدفك: الوصول إلى قوة نطاق DA: 50 للفوز بالصدارة أمام منافسيك باللعب النظيف.");
+            updateUI();
+        };
+    </script>
+</body>
+</html>
